@@ -1,0 +1,6 @@
+{
+  "name": "СвітлоМонітор",
+  "description": "Моніторинг Telegram-каналів із графіками відключень електроенергії, автоматичний парсинг розкладів та сповіщення для вашої черги.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
