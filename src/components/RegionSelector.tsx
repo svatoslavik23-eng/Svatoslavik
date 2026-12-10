@@ -19,12 +19,24 @@ export default function RegionSelector({ onChange }: Props) {
         if (!response.ok) throw new Error("Не вдалося завантажити області");
         return response.json();
       })
-      .then(setRegions)
-      .catch(() => setRegions(null));
+      .then((data: RegionsResponse) => {
+        setRegions(data);
 
-    setRegionId(localStorage.getItem("power-region") || "");
-    setOperatorId(localStorage.getItem("power-operator") || "");
-    setGroup(localStorage.getItem("power-group") || "1.1");
+        const savedRegion = localStorage.getItem("power-region") || "";
+        const savedOperator = localStorage.getItem("power-operator") || "";
+        const savedGroup = localStorage.getItem("power-group") || "1.1";
+
+        const initialRegion = data.regions.find((item) => item.id === savedRegion) ?? data.regions[0];
+        const initialOperator = initialRegion?.operators.find((item) => item.id === savedOperator)
+          ?? initialRegion?.operators[0];
+
+        if (initialRegion) {
+          setRegionId(initialRegion.id);
+          setOperatorId(initialOperator?.id || "");
+          setGroup(savedGroup);
+        }
+      })
+      .catch(() => setRegions(null));
   }, []);
 
   useEffect(() => {
